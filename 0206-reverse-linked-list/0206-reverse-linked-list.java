@@ -10,18 +10,14 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        if(head==null)
-            return null;
-        ArrayList<ListNode> arr = new ArrayList<>();
-        ListNode temp = head;
-        while(temp!=null){
-            arr.add(temp);
-            temp = temp.next;
-        }
-        for(int i = arr.size()-1;i>0;i--){
-            arr.get(i).next = arr.get(i-1);
-        }
-        arr.get(0).next = null;
-        return arr.get(arr.size()-1);
+       ListNode curr = head;
+       ListNode prev = null;
+       while(curr!=null){
+        ListNode ahead = curr.next;
+        curr.next=prev;
+        prev = curr;
+        curr = ahead;
+       }
+       return prev;
     }
 }
